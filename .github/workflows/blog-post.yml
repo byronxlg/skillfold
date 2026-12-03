@@ -66,6 +66,7 @@ jobs:
           echo "existing=$existing" >> "$GITHUB_OUTPUT"
 
       - name: Write the next post
+        id: claude
         uses: anthropics/claude-code-action@v1
         env:
           GH_TOKEN: ${{ github.token }}
@@ -146,14 +147,55 @@ jobs:
           # where a safety review can pass calls the allow-list does not
           # cover. With default, what no rule covers is denied, so the list
           # below is the whole list (claude-code-action docs/usage.md).
+          # The push rule ends in `blog/*`, not `blog/:*`: `:*` means a space
+          # and then anything, so `blog/:*` never matched `blog/<slug>` and
+          # the push itself was denied (checked with a scratch run).
           # Bash is scoped to what skills/blog-post/SKILL.md uses. Not on it
           # on purpose: gh pr merge, gh workflow, gh api, gh release, a push
           # to anything but blog/*. It is a narrowing, not a wall: npm test
           # and npx tsx run repo code the model can edit.
           claude_args: |
             --permission-mode default
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Bash(npm run build:blog),Bash(npm run typecheck),Bash(npm test),Bash(npx tsx src/cli.ts:*),Bash(npx http-server:*),Bash(curl:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git branch:*),Bash(git checkout:*),Bash(git switch:*),Bash(git add:*),Bash(git commit:*),Bash(git push -u origin blog/:*),Bash(gh pr create:*),Bash(gh pr list:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr edit:*),Bash(gh pr comment:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(grep:*),Bash(rg:*),Bash(wc:*),Bash(date:*),Bash(mkdir:*),Bash(sleep:*),Bash(kill:*),Bash(pkill:*)"
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Bash(npm run build:blog),Bash(npm run typecheck),Bash(npm test),Bash(npx tsx src/cli.ts:*),Bash(npx http-server:*),Bash(curl:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git branch:*),Bash(git checkout:*),Bash(git switch:*),Bash(git add:*),Bash(git commit:*),Bash(git push -u origin blog/*),Bash(gh pr create:*),Bash(gh pr list:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr edit:*),Bash(gh pr comment:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(grep:*),Bash(rg:*),Bash(wc:*),Bash(date:*),Bash(mkdir:*),Bash(sleep:*),Bash(kill:*),Bash(pkill:*)"
             --max-turns 150
+
+      # show_full_output is off (the repo is public), so the log gives only a
+      # count of denied tool calls. The action's execution file names them:
+      # print the tool and its command or file path, nothing else from the
+      # transcript. The first run under the allow-list (2026-11-30) had four
+      # denials and shipped nothing, and the log could not say which.
+      - name: Report denied tool calls
+        if: always()
+        env:
+          EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          set -euo pipefail
+          file="${EXECUTION_FILE:-$RUNNER_TEMP/claude-execution-output.json}"
+          if [ ! -s "$file" ]; then
+            echo "No execution file at $file; nothing to report."
+            exit 0
+          fi
+          denied=$(jq -r '
+            (if type == "array" then .[] else . end)
+            | select(type == "object" and .type == "result")
+            | (.permission_denials // [])[]
+            | ((.tool_input // {}) | (.command // .file_path // .notebook_path // "")) as $what
+            | "\(.tool_name // "?"): \($what | tostring | gsub("[[:cntrl:]]+"; " ") | gsub("`"; "\u0027") | .[0:200])"
+          ' "$file" 2>/dev/null || true)
+          if [ -z "$denied" ]; then
+            echo "No denied tool calls."
+            exit 0
+          fi
+          count=$(printf '%s\n' "$denied" | grep -c . || true)
+          echo "::warning::$count tool call(s) denied by the allow-list; see this step's log."
+          printf '%s\n' "$denied" | sed 's/^/  /'
+          {
+            echo "### Denied tool calls ($count)"
+            echo
+            echo '```text'
+            printf '%s\n' "$denied"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       # A run that produces nothing must fail, not go green. The action reports
       # success when the agent exhausts --max-turns, so without this check an
@@ -204,11 +246,13 @@ jobs:
             echo "  gh pr create --head <branch> --fill"
           fi
           echo "Causes to check, in order:"
-          echo "  1. --max-turns exhausted. Compare num_turns in the run's"
+          echo "  1. A command it needed was denied. See the step"
+          echo "     'Report denied tool calls' above."
+          echo "  2. --max-turns exhausted. Compare num_turns in the run's"
           echo "     result JSON against the cap in claude_args."
-          echo "  2. The agent found no story and did not fall back to the"
+          echo "  3. The agent found no story and did not fall back to the"
           echo "     evergreen queue as the prompt requires."
-          echo "  3. It stopped deliberately and said why in its output."
+          echo "  4. It stopped deliberately and said why in its output."
           exit 1
 
   # Merge and deploy happen here, in shell, outside the model: only a PR this
