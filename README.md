@@ -16,6 +16,12 @@
 
 A skill is a directory with a `SKILL.md` that your coding agent loads. You declare skills in one YAML file; skillfold pins exact revisions in a lockfile and installs them reproducibly.
 
+To set it up with your agent, give it this:
+
+```text
+Set up skillfold in this project (docs: https://skillfold.botsmith.dev/llms.txt): run `npx skillfold init && npx skillfold install`, read `.claude/skills/skillfold-cli/SKILL.md`, add the skills this project needs (the header of `skillfold.yaml` lists starters), then commit `skillfold.yaml` and `skillfold.lock`.
+```
+
 ```yaml
 # skillfold.yaml
 skills:

@@ -30,6 +30,9 @@
   h1 .u { color: var(--accent); }
   .sub { max-width: 66ch; margin: 20px 0 0; color: var(--dim); font-size: 15px; }
   .sub b { color: var(--ink); font-weight: 500; }
+  .agent { margin-top: 28px; max-width: 76ch; border: 1px solid var(--line-2); border-radius: 6px; background: var(--bg-2); padding: 14px 18px 16px; }
+  .agent .sec-label { display: block; margin-bottom: 10px; }
+  .agent .cmd pre { line-height: 1.7; }
   .cta { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
 
   /* ---- launch video ---- */
@@ -176,6 +179,10 @@
   <h1>Your agent skills, declared and pinned<span class="u">_</span></h1>
   <p class="sub">Declare your agent skills (SKILL.md directories) and rules in one YAML file,
     pin them in a lockfile, and install the same files for <b>Claude Code, Codex, and Cursor</b> on every machine.</p>
+  <div class="agent">
+    <span class="sec-label">Give this to your agent</span>
+    <div class="cmd"><pre id="c0">Set up skillfold in this project (docs: https://skillfold.botsmith.dev/llms.txt): run `npx skillfold init &amp;&amp; npx skillfold install`, read `.claude/skills/skillfold-cli/SKILL.md`, add the skills this project needs (the header of `skillfold.yaml` lists starters), then commit `skillfold.yaml` and `skillfold.lock`.</pre><button class="copy" data-c="c0">copy</button></div>
+  </div>
   <div class="cta">
     <a class="btn btn-primary" href="#install">Install <span class="g">&#8595;</span></a>
   </div>
@@ -341,6 +348,7 @@ lockfile: skillfold.lock
       <a href="https://github.com/byronxlg/skillfold/blob/main/docs/getting-started.md" target="_blank" rel="noopener">Docs</a>
       <a href="blog/">Blog</a>
       <a href="feed.xml">RSS</a>
+      <a href="llms.txt">llms.txt</a>
     </div>
   </div>
   <div class="manline">

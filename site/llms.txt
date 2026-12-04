@@ -1,0 +1,19 @@
+# skillfold
+
+> Declarative skill manager for Claude Code, Codex, and Cursor. Declare agent skills (SKILL.md directories) and rules in skillfold.yaml, pin exact revisions in skillfold.lock, and install them reproducibly into each agent's skills and rules directories.
+
+Set up in a project: run `npx skillfold init && npx skillfold install`, read `.claude/skills/skillfold-cli/SKILL.md`, add the skills the project needs (the header of `skillfold.yaml` lists starters), then commit `skillfold.yaml` and `skillfold.lock`. In CI, `npx skillfold install --frozen` installs exactly what the lockfile pins and fails on drift.
+
+## Docs
+
+- [Getting started](https://raw.githubusercontent.com/byronxlg/skillfold/main/docs/getting-started.md): install, first manifest, first skills
+- [Manifest reference](https://raw.githubusercontent.com/byronxlg/skillfold/main/docs/manifest.md): skills, compose, rules, targets, sources and @ref pinning, the lockfile
+- [CLI reference](https://raw.githubusercontent.com/byronxlg/skillfold/main/docs/cli.md): every command and flag, global mode, environment variables
+- [Publishing](https://raw.githubusercontent.com/byronxlg/skillfold/main/docs/publishing.md): distribute skills via GitHub or an npm package with an agentskills map
+- [skillfold-cli skill](https://raw.githubusercontent.com/byronxlg/skillfold/main/library/skills/skillfold-cli/SKILL.md): the agent-facing usage guide that `skillfold init` installs
+
+## Optional
+
+- [README](https://raw.githubusercontent.com/byronxlg/skillfold/main/README.md): overview with examples
+- [JSON Schema](https://raw.githubusercontent.com/byronxlg/skillfold/main/skillfold.schema.json): skillfold.yaml schema
+- [Blog feed](https://skillfold.botsmith.dev/feed.xml): news on agent configuration and skill supply chains
