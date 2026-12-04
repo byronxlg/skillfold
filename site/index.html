@@ -55,6 +55,13 @@
   }
   .hero .term-body pre { font-size: 12px; }
 
+  /* ---- demo video ---- */
+  section.demo { padding-top: 56px; padding-bottom: 56px; }
+  .demo video {
+    display: block; width: 100%; aspect-ratio: 16 / 9; height: auto;
+    border: 1px solid var(--line-2); border-radius: 6px; background: var(--bg-2);
+  }
+
   /* ---- terminal windows ---- */
   .term {
     border: 1px solid var(--line-2); border-radius: 6px;
@@ -222,6 +229,10 @@ lockfile: skillfold.lock
     </div>
   </div>
 </header>
+
+<section class="demo">
+  <video src="assets/brag.mp4" poster="assets/brag.jpg" width="1920" height="1080" muted autoplay loop playsinline controls preload="metadata"></video>
+</section>
 
 <section id="features">
   <div class="sec-head">
