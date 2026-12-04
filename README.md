@@ -68,7 +68,7 @@ flowchart LR
 
 Skills come from local directories, GitHub, or npm. The manifest says what you want; the lockfile records exactly what you got. Installs read both.
 
-**Reproducible.** The lockfile pins the commit SHA or version every remote skill resolved to, plus a sha256 of its contents. `skillfold install` never moves a pin - only `skillfold update` does. `skillfold install --frozen` is `npm ci` for skills: it fails on any drift and verifies every hash.
+**Reproducible.** The lockfile pins the commit SHA or version every remote skill resolved to, plus a sha256 of its contents. `skillfold install` never moves a pin; only `skillfold update` does. `skillfold install --frozen` is `npm ci` for skills: it fails on any drift and verifies every hash.
 
 **Safe by default.** Skillfold only writes or prunes directories named in the lockfile. Hand-authored skills sitting next to managed ones are never touched.
 
@@ -86,7 +86,7 @@ Skills are plain SKILL.md directories (the [agent skills standard](https://agent
 - uses: byronxlg/skillfold@main   # runs: npx skillfold check
 ```
 
-`skillfold check` verifies offline that the manifest, the lockfile, and what is actually installed all agree. It catches the case where someone edits a skill in place and forgets.
+`skillfold check` verifies offline that the manifest, the lockfile, and what is actually installed all agree, and exits nonzero if they don't. It catches the teammate who edits a skill in place and forgets to say so. No tokens or network needed.
 
 ## Compose skills together
 
@@ -103,7 +103,7 @@ Supporting files come along, `allowed-tools` unions across the inputs, and cycle
 
 ## Manage rules too
 
-The same manifest handles rules - single markdown files installed into `.claude/rules/`:
+The same manifest handles rules - single markdown files installed into `.claude/rules/` (and `AGENTS.md` or `.cursor/rules/` for the other targets):
 
 ```yaml
 rules:
@@ -127,8 +127,9 @@ Rules pin in the lockfile and take part in `install`, `check`, `list`, and `remo
 | `skillfold list` | Show declared skills and their status |
 | `skillfold info <name>` | Show source, pin, hash, and install path for one skill |
 | `skillfold search [query]` | Search npm for published skills |
+| `skillfold migrate -g` | Move a legacy `~/.claude/skillfold.yaml` into `~/.config/skillfold/` |
 
-Add `-g` to manage user-level config in `~/.config/skillfold/` (or `$XDG_CONFIG_HOME/skillfold/`). Migrate a legacy `~/.claude` config with `skillfold migrate -g`. See [Global vs project](docs/cli.md#global-vs-project) and the full [CLI reference](docs/cli.md).
+Add `-g` to manage user-level config in `~/.config/skillfold/` (or `$XDG_CONFIG_HOME/skillfold/`), installed into `~/.claude/skills` and friends. See [Global vs project](docs/cli.md#global-vs-project) and the full [CLI reference](docs/cli.md).
 
 ## Share your skills
 
@@ -150,7 +151,7 @@ Skillfold ships its own library of general-purpose skills, each installable with
 
 ## Programmatic API
 
-Everything the CLI does is available as a library:
+Everything the CLI does is available as a library (`npm install skillfold`):
 
 ```ts
 import { loadManifest, resolveManifest, syncSkillsDir } from "skillfold";
