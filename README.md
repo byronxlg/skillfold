@@ -14,27 +14,29 @@
 
 </div>
 
-A skill is a directory with a `SKILL.md` that Claude Code, Codex, or Cursor loads. With skillfold you declare them in one YAML file; it pins exact revisions in a lockfile and installs them reproducibly.
+A skill is a directory with a `SKILL.md` that your coding agent loads. You declare skills in one YAML file; skillfold pins exact revisions in a lockfile and installs them reproducibly.
 
 ```yaml
 # skillfold.yaml
 skills:
   commit-helper: ./skills/commit-helper
   frontend-design: github:anthropics/skills/skills/frontend-design
-  planning: npm:skillfold/planning
+  code-review: npm:skillfold/code-review
+  testing: npm:skillfold/testing
 ```
 
 ```console
 $ skillfold install
   + commit-helper            ./skills/commit-helper
   + frontend-design          github:anthropics/skills/skills/frontend-design -> 8f3a9c1
-  + planning                 npm:skillfold/planning -> 2.9.0
+  + code-review              npm:skillfold/code-review -> 2.9.0
+  + testing                  npm:skillfold/testing -> 2.9.0
 
-3 installed, 0 unchanged -> .claude/skills
+4 installed, 0 unchanged -> .claude/skills
 lockfile: skillfold.lock
 ```
 
-Commit `skillfold.yaml` and `skillfold.lock`. Anyone who clones the repo runs `skillfold install` and gets the same skills.
+Commit `skillfold.yaml` and `skillfold.lock`; the installed directories can be gitignored. Anyone who clones the repo runs `skillfold install` and gets the same skills, and `skillfold update` pulls upstream changes.
 
 ## Get started
 
@@ -49,8 +51,8 @@ Private GitHub repos use your `gh` or git sign-in, or `GITHUB_TOKEN`.
 
 ## How it works
 
-- **Pinned.** The lockfile records the commit SHA or version each remote skill resolved to, plus a sha256 of its contents. `install` never moves a pin; `update` does. `install --frozen` is `npm ci` for skills: it fails on drift and verifies every hash.
-- **Safe.** Skillfold never overwrites or deletes a skill directory it did not install, unless you pass `--force`.
+- **Pinned.** The lockfile records the commit SHA or version each remote skill resolved to, plus a sha256 of its contents. `install` keeps existing pins (`@installed` sources follow your installed npm package); `update` moves them.
+- **Safe.** Hand-written skills can sit next to managed ones. Skillfold never overwrites or deletes a directory it did not install, unless you pass `--force`.
 - **Multi-agent.** `targets: [claude, codex, cursor]` (default: `claude`) installs to:
 
   | Target | Skills | Rules |
@@ -59,7 +61,7 @@ Private GitHub repos use your `gh` or git sign-in, or `GITHUB_TOKEN`.
   | `codex` | `.agents/skills` | managed block in `AGENTS.md` |
   | `cursor` | `.cursor/skills` | `.cursor/rules` (`.mdc`) |
 
-- **Checked in CI.** `skillfold check` verifies offline that the manifest, lockfile, and installed files agree, and exits nonzero if not:
+- **CI.** `skillfold install --frozen` is `npm ci` for skills: it installs exactly what the lockfile pins and fails on any drift or hash mismatch. If you commit the installed directories instead, `skillfold check` verifies them offline, also available as an action:
 
   ```yaml
   - uses: byronxlg/skillfold@main   # runs: npx skillfold check
@@ -67,7 +69,7 @@ Private GitHub repos use your `gh` or git sign-in, or `GITHUB_TOKEN`.
 
 ## Compose and rules
 
-Composed skills combine other skills into one generated SKILL.md, with their supporting files and `allowed-tools`:
+Composed skills combine declared skills into one generated SKILL.md, with their supporting files:
 
 ```yaml
 compose:
@@ -76,7 +78,7 @@ compose:
     use: [code-review, testing]
 ```
 
-Rules are single markdown files, locked and installed like skills:
+Rules are single markdown instruction files, locked and installed like skills:
 
 ```yaml
 rules:
@@ -84,7 +86,7 @@ rules:
   security: github:acme/standards/rules/security.md@v3
 ```
 
-See [compose](docs/manifest.md#compose) and [rules](docs/manifest.md#rules), including per-target and per-host rule selection.
+See [compose](docs/manifest.md#compose) and [rules](docs/manifest.md#rules); rules can also be limited to specific targets or hostnames.
 
 ## Commands
 
@@ -100,7 +102,7 @@ See [compose](docs/manifest.md#compose) and [rules](docs/manifest.md#rules), inc
 | `skillfold info <name>` | Show source, pin, hash, and install path |
 | `skillfold search [query]` | Search npm for published skills |
 
-Add `-g` to manage your user-level skills, with the manifest in `~/.config/skillfold/`. See the [CLI reference](docs/cli.md). Everything is also exported as a library: `import { loadManifest, resolveManifest, syncSkillsDir } from "skillfold"`.
+Add `-g` to manage your user-level skills, with the manifest in `~/.config/skillfold/`. See the [CLI reference](docs/cli.md). The core is also a library: `import { loadManifest, resolveManifest, syncSkillsDir } from "skillfold"`.
 
 ## Share your skills
 
@@ -114,6 +116,6 @@ Publish an npm package with an `agentskills` map and the `skillfold-skill` keywo
 }
 ```
 
-See [Publishing](docs/publishing.md). Skillfold ships its own library, installable with `skillfold add npm:skillfold/<name>`:
+See [Publishing](docs/publishing.md). The skillfold package itself ships 11 skills, each installable with `skillfold add npm:skillfold/<name>`:
 
 `planning` &middot; `research` &middot; `decision-making` &middot; `code-writing` &middot; `code-review` &middot; `testing` &middot; `writing` &middot; `summarization` &middot; `github-workflow` &middot; `file-management` &middot; `skillfold-cli`
