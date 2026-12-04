@@ -4,12 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>skillfold — declarative agent skill manager</title>
-<meta name="description" content="Declare your Claude skills in one YAML file, pin exact revisions in a lockfile, and install them reproducibly into .claude/skills. Like nix for skills, without the learning curve." />
+<meta name="description" content="Declare your agent skills and rules in one YAML file, pin exact revisions in a lockfile, and install them reproducibly for Claude Code, Codex, and Cursor." />
 <link rel="canonical" href="https://skillfold.botsmith.dev/" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://skillfold.botsmith.dev/" />
 <meta property="og:title" content="skillfold — declarative agent skill manager" />
-<meta property="og:description" content="Declare your Claude skills in one YAML file, pin exact revisions in a lockfile, and install them reproducibly into .claude/skills." />
+<meta property="og:description" content="Declare your agent skills and rules in one YAML file, pin exact revisions in a lockfile, and install them reproducibly for Claude Code, Codex, and Cursor." />
 <meta property="og:image" content="https://skillfold.botsmith.dev/assets/brag.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%230a0e14'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='%234d8bf5' font-family='monospace'%3E%3E_%3C/text%3E%3C/svg%3E" />
@@ -134,6 +134,8 @@
   .posts-mini .keyrow { transition: background .15s; }
   .posts-mini .keyrow:hover { background: var(--bg-2); }
   .posts-mini .keyrow:hover .cmd-name { color: #fff; }
+  .posts-mini .cmd-name { flex-shrink: 1; min-width: 0; }
+  .posts-mini .act { flex-shrink: 0; }
 
   /* ---- install ---- */
   .code-block { font-size: 12.5px; line-height: 1.9; }
@@ -196,12 +198,12 @@
 <div class="rail">
 
 <header class="hero">
-  <div class="hero-spec">v2.0.0<br>macOS &middot; Linux &middot; Windows<br>Node <b>20+</b></div>
+  <div class="hero-spec">Claude Code &middot; Codex &middot; Cursor<br>macOS &middot; Linux &middot; Windows<br>Node <b>20+</b></div>
   <p class="ps1"><span class="p">~/project $</span> skillfold install<span class="caret"></span></p>
   <h1>Your skills, declared. Installed anywhere<span class="u">_</span></h1>
-  <p class="sub">One YAML file declares every skill your project uses &mdash; local, GitHub, or npm.
-    A lockfile pins <b>exact revisions with content hashes</b>. One command makes
-    <b>.claude/skills</b> match, on any machine. Like nix for skills, without the learning curve.</p>
+  <p class="sub">One YAML file declares every skill and rule your project uses &mdash; local, GitHub, or npm.
+    A lockfile pins <b>exact revisions with content hashes</b>. One command installs them for
+    <b>Claude Code, Codex, and Cursor</b>, byte-identical on every machine.</p>
   <div class="cta">
     <a class="btn btn-primary" href="#install">Install <span class="g">&#8595;</span></a>
     <a class="btn" href="https://github.com/byronxlg/skillfold" target="_blank" rel="noopener">Source <span class="g">&#8599;</span></a>
@@ -210,7 +212,8 @@
     <span class="hm">one yaml file <span class="d">/</span></span>
     <span class="hm"><span class="lock">lockfile</span>-exact installs <span class="d">/</span></span>
     <span class="hm">offline check <span class="d">/</span></span>
-    <span class="hm">open source</span>
+    <span class="hm">mit licensed <span class="d">/</span></span>
+    <span class="hm">one dependency</span>
   </p>
 
   <div class="brag">
@@ -228,7 +231,8 @@
 <pre><span class="c-p">~/project $</span> cat skillfold.yaml
 <span class="c-key">skills</span>:
   <span class="c-key">commit-helper</span>: ./skills/commit-helper
-  <span class="c-key">code-review</span>: github:anthropics/skills/code-review<span class="c-pin">@v1.2.0</span>
+  <span class="c-key">frontend-design</span>: github:anthropics/skills/skills/frontend-design
+  <span class="c-key">code-review</span>: npm:skillfold/code-review
   <span class="c-key">testing</span>: npm:skillfold/testing
 
 <span class="c-key">compose</span>:
@@ -238,15 +242,16 @@
 
 <span class="c-p">~/project $</span> skillfold install
   <span class="c-add">+</span> commit-helper            <span class="c-dim">./skills/commit-helper</span>
-  <span class="c-add">+</span> code-review              <span class="c-dim">github:anthropics/skills/code-review@v1.2.0 -&gt;</span> <span class="c-pin">8f3a9c1</span>
-  <span class="c-add">+</span> testing                  <span class="c-dim">npm:skillfold/testing -&gt;</span> <span class="c-pin">2.0.0</span>
+  <span class="c-add">+</span> frontend-design          <span class="c-dim">github:anthropics/skills/skills/frontend-design -&gt;</span> <span class="c-pin">8f3a9c1</span>
+  <span class="c-add">+</span> code-review              <span class="c-dim">npm:skillfold/code-review -&gt;</span> <span class="c-pin">2.9.0</span>
+  <span class="c-add">+</span> testing                  <span class="c-dim">npm:skillfold/testing -&gt;</span> <span class="c-pin">2.9.0</span>
   <span class="c-add">+</span> reviewer                 <span class="c-dim">composed</span>
 
-4 installed, 0 unchanged <span class="c-dim">-&gt;</span> .claude/skills
+5 installed, 0 unchanged <span class="c-dim">-&gt;</span> .claude/skills
 lockfile: skillfold.lock
 
 <span class="c-p">~/project $</span> skillfold check
-<span class="c-add">ok:</span> 4 skills in sync</pre>
+<span class="c-add">ok:</span> 5 skills in sync</pre>
       </div>
     </div>
     <p class="term-caption">Declare &#8594; install &#8594; commit the lockfile. Teammates run
@@ -258,13 +263,13 @@ lockfile: skillfold.lock
   <div class="sec-head">
     <span class="sec-label"><i>01</i>Features</span>
     <h2>Skills, treated like dependencies</h2>
-    <p class="lead">Your <code>.claude/skills</code> directory stops being copy-paste state
+    <p class="lead">Your skills directory stops being copy-paste state
       and becomes a build product: declared, pinned, reproducible.</p>
   </div>
   <div class="feats">
-    <div class="feat"><h3><span class="ix">01</span>Declare in YAML</h3><p>One manifest maps skill names to sources. Rename, swap, or remove a skill by editing a line, not by shuffling directories.</p></div>
+    <div class="feat"><h3><span class="ix">01</span>Declare in YAML</h3><p>One manifest maps skill and rule names to sources. Rename, swap, or remove one by editing a line, not by shuffling directories.</p></div>
     <div class="feat"><h3><span class="ix">02</span>Lockfile pins</h3><p>Every remote skill is pinned to a full commit SHA or exact version, plus a sha256 hash over every file. <span class="lock">skillfold.lock</span> is committed; installs repeat byte-for-byte.</p></div>
-    <div class="feat"><h3><span class="ix">03</span>Any source</h3><p>Local directories, <code>github:owner/repo/path@ref</code>, or <code>npm:package/skill@version</code>. Paste a GitHub tree URL and it just works.</p></div>
+    <div class="feat"><h3><span class="ix">03</span>Any source, any agent</h3><p>Local directories, <code>github:owner/repo/path@ref</code>, or <code>npm:package/skill@version</code>. Install to Claude Code, Codex, and Cursor from the same manifest with <code>targets</code>.</p></div>
     <div class="feat"><h3><span class="ix">04</span>Composition</h3><p>Composed skills concatenate other skills into one generated SKILL.md &mdash; recursive, cycle-checked, regenerated whenever inputs change. Supporting files and allowed-tools come along.</p></div>
     <div class="feat"><h3><span class="ix">05</span>Drift detection</h3><p><code>skillfold check</code> verifies manifest, lockfile, and installed files agree &mdash; fully offline, nonzero exit for CI. A one-line GitHub Action ships with the repo.</p></div>
     <div class="feat"><h3><span class="ix">06</span>Safe by design</h3><p>Skillfold only touches directories named in the lockfile. Hand-authored skills sitting next to managed ones are never overwritten or pruned.</p></div>
@@ -291,7 +296,7 @@ lockfile: skillfold.lock
   <span class="c-key">code-review</span>: github:anthropics/skills/code-review<span class="c-pin">@v1.2.0</span>
 
   <span class="c-cmt"># npm package, agentskills map or subpath</span>
-  <span class="c-key">testing</span>: npm:skillfold/testing<span class="c-pin">@2.0.0</span>
+  <span class="c-key">testing</span>: npm:skillfold/testing<span class="c-pin">@2.9.0</span>
 
 <span class="c-key">compose</span>:
   <span class="c-key">reviewer</span>:
@@ -301,8 +306,8 @@ lockfile: skillfold.lock
 <span class="c-key">rules</span>:
   <span class="c-key">code-style</span>: ./rules/code-style.md
 
-<span class="c-cmt"># also install for Codex (.agents/skills + AGENTS.md)</span>
-<span class="c-key">targets</span>: [claude, codex]</pre>
+<span class="c-cmt"># install for every agent you use</span>
+<span class="c-key">targets</span>: [claude, codex, cursor]</pre>
     </div>
     <div class="split-right">
       <span class="sec-label">The lockfile</span>
@@ -311,8 +316,9 @@ lockfile: skillfold.lock
         files. Installs reuse pins &mdash; only <code>skillfold update</code> moves them.</p>
       <p><code>skillfold install --frozen</code> is the CI mode: it fails on any
         manifest/lockfile drift and verifies every hash, like <code>npm ci</code>.</p>
-      <p>Global mode (<code>-g</code>) manages <code>~/.claude/skills</code> the same way,
-        so your personal skills follow your dotfiles to every machine.</p>
+      <p>Global mode (<code>-g</code>) keeps a personal manifest in <code>~/.config/skillfold</code>
+        and installs to <code>~/.claude/skills</code> the same way, so your skills follow your
+        dotfiles to every machine.</p>
       <a class="alink" href="https://github.com/byronxlg/skillfold/blob/main/docs/manifest.md" target="_blank" rel="noopener">Manifest reference &#8599;</a>
     </div>
   </div>
@@ -335,7 +341,7 @@ lockfile: skillfold.lock
     <div class="keyrow"><span class="cmd-name">list</span><span class="dots"></span><span class="act">status of every skill</span></div>
     <div class="keyrow"><span class="cmd-name">info <span class="arg">&lt;name&gt;</span></span><span class="dots"></span><span class="act">source, pin, hash, install path</span></div>
     <div class="keyrow"><span class="cmd-name">search <span class="arg">[query]</span></span><span class="dots"></span><span class="act">find skill packages on npm</span></div>
-    <div class="keyrow"><span class="cmd-name">-g, --global</span><span class="dots"></span><span class="act">manage ~/.claude/skills instead</span></div>
+    <div class="keyrow"><span class="cmd-name">-g, --global</span><span class="dots"></span><span class="act">user-level config instead</span></div>
   </div>
 </section>
 
@@ -401,7 +407,7 @@ lockfile: skillfold.lock
 <section class="disc">
   <p><span class="lbl">CI</span> Add <code>uses: byronxlg/skillfold@main</code> to a workflow
     (or run <code>npx skillfold check</code>) to fail builds when skillfold.yaml,
-    skillfold.lock, and .claude/skills disagree. Fully offline; no tokens needed.</p>
+    skillfold.lock, and the installed skills disagree. Fully offline; no tokens needed.</p>
 </section>
 
 </div><!-- /rail -->
