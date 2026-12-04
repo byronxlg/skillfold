@@ -14,7 +14,7 @@
 
 </div>
 
-Declare skills in one YAML file, pin exact revisions in a lockfile, and install them reproducibly.
+A skill is a directory with a `SKILL.md` that Claude Code, Codex, or Cursor loads. Skillfold declares them in one YAML file, pins exact revisions in a lockfile, and installs them reproducibly.
 
 ```yaml
 # skillfold.yaml
@@ -39,18 +39,17 @@ Commit `skillfold.yaml` and `skillfold.lock`. Anyone who clones the repo runs `s
 ## Get started
 
 ```sh
-npm install -g skillfold       # or: npx skillfold
+npm install -g skillfold       # requires Node 20+
 
 skillfold init                 # scaffold a manifest and an example skill
-skillfold add github:anthropics/skills/skills/frontend-design
-skillfold install              # install skills, write the lockfile
+skillfold add github:anthropics/skills/skills/frontend-design   # add, install, write the lockfile
 ```
 
 ## How it works
 
 - **Pinned.** The lockfile records the commit SHA or version each remote skill resolved to, plus a sha256 of its contents. `install` never moves a pin; `update` does. `install --frozen` is `npm ci` for skills: it fails on drift and verifies every hash.
 - **Safe.** Skillfold only writes or prunes directories named in the lockfile. Hand-authored skills next to them are never touched.
-- **Multi-agent.** `targets: [claude, codex, cursor]` installs to `.claude/skills`, `.agents/skills` (plus an `AGENTS.md` rules block), and `.cursor/skills` (plus `.cursor/rules`).
+- **Multi-agent.** `targets: [claude, codex, cursor]` (default: `claude`) installs to `.claude/skills`, `.agents/skills` (plus an `AGENTS.md` rules block), and `.cursor/skills` (plus `.cursor/rules`).
 - **Checked in CI.** `skillfold check` verifies offline that the manifest, lockfile, and installed files agree, and exits nonzero if not:
 
   ```yaml
@@ -86,13 +85,13 @@ See [compose](docs/manifest.md#compose) and [rules](docs/manifest.md#rules), inc
 | `skillfold add <source>` | Add a skill to the manifest and install it |
 | `skillfold remove <name>` | Remove a skill or rule and uninstall it |
 | `skillfold install` | Install everything declared, write the lockfile |
-| `skillfold update [name...]` | Move pins to the latest refs and reinstall |
+| `skillfold update [name...]` | Re-resolve refs, move pins, and reinstall |
 | `skillfold check` | Verify manifest, lockfile, and installed files agree |
 | `skillfold list` | Show each skill's status |
 | `skillfold info <name>` | Show source, pin, hash, and install path |
 | `skillfold search [query]` | Search npm for published skills |
 
-Add `-g` to manage your user-level skills, with the manifest in `~/.config/skillfold/`. See the [CLI reference](docs/cli.md).
+Add `-g` to manage your user-level skills, with the manifest in `~/.config/skillfold/`. See the [CLI reference](docs/cli.md). Everything is also exported as a library: `import { loadManifest, resolveManifest, syncSkillsDir } from "skillfold"`.
 
 ## Share your skills
 
@@ -109,9 +108,3 @@ Publish an npm package with an `agentskills` map and the `skillfold-skill` keywo
 See [Publishing](docs/publishing.md). Skillfold ships its own library, installable with `skillfold add npm:skillfold/<name>`:
 
 `planning` &middot; `research` &middot; `decision-making` &middot; `code-writing` &middot; `code-review` &middot; `testing` &middot; `writing` &middot; `summarization` &middot; `github-workflow` &middot; `file-management` &middot; `skillfold-cli`
-
-## Programmatic API
-
-```ts
-import { loadManifest, resolveManifest, syncSkillsDir } from "skillfold";
-```

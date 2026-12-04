@@ -158,6 +158,9 @@
   @media (max-width: 900px) {
     .feats { grid-template-columns: 1fr; }
     .keys-wrap { grid-template-columns: 1fr; }
+    .keys-wrap .keyrow { flex-wrap: wrap; gap: 2px 12px; }
+    .keys-wrap .dots { display: none; }
+    .keys-wrap .act { text-align: left; flex-basis: 100%; }
     .split { grid-template-columns: 1fr; }
     .split-right { border-left: none; border-top: 1px solid var(--line); }
   }
@@ -184,8 +187,8 @@
 <header class="hero">
   <p class="ps1"><span class="p">~/project $</span> skillfold install<span class="caret"></span></p>
   <h1>Your skills, declared. Installed anywhere<span class="u">_</span></h1>
-  <p class="sub">Declare skills and rules in one YAML file, pin them in a lockfile,
-    and install the exact same files for <b>Claude Code, Codex, and Cursor</b> on every machine.</p>
+  <p class="sub">Declare your agent skills (SKILL.md directories) and rules in one YAML file,
+    pin them in a lockfile, and install the same files for <b>Claude Code, Codex, and Cursor</b> on every machine.</p>
   <div class="cta">
     <a class="btn btn-primary" href="#install">Install <span class="g">&#8595;</span></a>
     <a class="btn" href="https://github.com/byronxlg/skillfold" target="_blank" rel="noopener">Source <span class="g">&#8599;</span></a>
@@ -198,7 +201,7 @@
   <div class="term-shell">
     <div class="term">
       <div class="term-bar">
-        <span class="t"><span class="rec">&#9679;</span>skillfold &mdash; declare, pin, install</span>
+        <span class="t"><span class="rec">&#9679;</span>~/project</span>
       </div>
       <div class="term-body">
 <pre><span class="c-p">~/project $</span> cat skillfold.yaml
@@ -208,23 +211,17 @@
   <span class="c-key">code-review</span>: npm:skillfold/code-review
   <span class="c-key">testing</span>: npm:skillfold/testing
 
-<span class="c-key">compose</span>:
-  <span class="c-key">reviewer</span>:
-    <span class="c-key">description</span>: Review code changes together with their tests.
-    <span class="c-key">use</span>: [code-review, testing]
-
 <span class="c-p">~/project $</span> skillfold install
   <span class="c-add">+</span> commit-helper            <span class="c-dim">./skills/commit-helper</span>
   <span class="c-add">+</span> frontend-design          <span class="c-dim">github:anthropics/skills/skills/frontend-design -&gt;</span> <span class="c-pin">8f3a9c1</span>
   <span class="c-add">+</span> code-review              <span class="c-dim">npm:skillfold/code-review -&gt;</span> <span class="c-pin">2.9.0</span>
   <span class="c-add">+</span> testing                  <span class="c-dim">npm:skillfold/testing -&gt;</span> <span class="c-pin">2.9.0</span>
-  <span class="c-add">+</span> reviewer                 <span class="c-dim">composed</span>
 
-5 installed, 0 unchanged <span class="c-dim">-&gt;</span> .claude/skills
+4 installed, 0 unchanged <span class="c-dim">-&gt;</span> .claude/skills
 lockfile: skillfold.lock
 
 <span class="c-p">~/project $</span> skillfold check
-<span class="c-add">ok:</span> 5 skills in sync</pre>
+<span class="c-add">ok:</span> 4 skills in sync</pre>
       </div>
     </div>
     <p class="term-caption">Commit both files. Teammates run <code>skillfold install</code> and get the same skills.</p>
@@ -270,7 +267,7 @@ lockfile: skillfold.lock
   <span class="c-key">reviewer</span>:
     <span class="c-key">use</span>: [code-review, testing]
 
-<span class="c-cmt"># single .md files, installed to .claude/rules</span>
+<span class="c-cmt"># single .md files, installed as each agent&#39;s rules</span>
 <span class="c-key">rules</span>:
   <span class="c-key">code-style</span>: ./rules/code-style.md
 
@@ -289,10 +286,12 @@ lockfile: skillfold.lock
     <div class="keyrow"><span class="cmd-name">init</span><span class="dots"></span><span class="act">scaffold a starter manifest</span></div>
     <div class="keyrow"><span class="cmd-name">add <span class="arg">&lt;source&gt;</span></span><span class="dots"></span><span class="act">add a skill and install it</span></div>
     <div class="keyrow"><span class="cmd-name">remove <span class="arg">&lt;name&gt;</span></span><span class="dots"></span><span class="act">remove and uninstall</span></div>
-    <div class="keyrow"><span class="cmd-name">install <span class="arg">[--frozen]</span></span><span class="dots"></span><span class="act">install everything, write the lockfile</span></div>
-    <div class="keyrow"><span class="cmd-name">update <span class="arg">[name...]</span></span><span class="dots"></span><span class="act">move pins to the latest refs</span></div>
+    <div class="keyrow"><span class="cmd-name">install <span class="arg">[--frozen]</span></span><span class="dots"></span><span class="act">install, write the lockfile</span></div>
+    <div class="keyrow"><span class="cmd-name">update <span class="arg">[name...]</span></span><span class="dots"></span><span class="act">re-resolve refs, move pins</span></div>
     <div class="keyrow"><span class="cmd-name">check</span><span class="dots"></span><span class="act">verify everything agrees (CI)</span></div>
     <div class="keyrow"><span class="cmd-name">list</span><span class="dots"></span><span class="act">status of every skill</span></div>
+    <div class="keyrow"><span class="cmd-name">info <span class="arg">&lt;name&gt;</span></span><span class="dots"></span><span class="act">source, pin, hash, path</span></div>
+    <div class="keyrow"><span class="cmd-name">search <span class="arg">[query]</span></span><span class="dots"></span><span class="act">find skill packages on npm</span></div>
     <div class="keyrow"><span class="cmd-name">-g, --global</span><span class="dots"></span><span class="act">your user-level skills instead</span></div>
   </div>
 </section>
@@ -315,7 +314,7 @@ lockfile: skillfold.lock
       <span class="sec-label">Publish your own</span>
       <p>Any GitHub repo with a SKILL.md directory is already a source. To make skills
         searchable, publish an npm package with an <code>agentskills</code> map and the
-        <code>skillfold-skill</code> keyword.</p>
+        <code>skillfold-skill</code> keyword so <code>skillfold search</code> finds it.</p>
       <a class="alink" href="https://github.com/byronxlg/skillfold/blob/main/docs/publishing.md" target="_blank" rel="noopener">Publishing guide &#8599;</a>
     </div>
   </div>
