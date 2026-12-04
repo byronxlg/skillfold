@@ -218,7 +218,7 @@ lockfile: skillfold.lock
     <h2>Skills, treated like dependencies</h2>
   </div>
   <div class="feats">
-    <div class="feat"><h3><span class="ix">01</span>Pinned</h3><p>Remote skills are pinned to a commit SHA or exact version, plus a sha256 hash. <code>install</code> keeps existing pins (<code>@installed</code> ones follow your installed package); <code>update</code> moves them.</p></div>
+    <div class="feat"><h3><span class="ix">01</span>Pinned</h3><p>Remote skills are pinned to a commit SHA or exact version, plus a sha256 hash. <code>install</code> keeps existing pins; <code>update</code> moves them.</p></div>
     <div class="feat"><h3><span class="ix">02</span>Composition</h3><p>Combine several skills into one generated SKILL.md, such as a reviewer built from your code-review and testing skills. Supporting files come along.</p></div>
     <div class="feat"><h3><span class="ix">03</span>Checked in CI</h3><p><code>skillfold install --frozen</code> installs exactly what the lockfile pins and fails on any drift or hash mismatch, like <code>npm ci</code>. If you commit the installed files instead, <code>skillfold check</code> verifies them offline.</p></div>
     <div class="feat"><h3><span class="ix">04</span>Safe</h3><p>Hand-written skills can sit next to managed ones. Skillfold never overwrites or deletes a directory it did not install, unless you pass <code>--force</code>.</p></div>
@@ -286,6 +286,7 @@ lockfile: skillfold.lock
   <div class="split">
     <div class="split-left code-block">
       <div class="cmd"><span class="p">$</span><pre id="c1">npm install -g skillfold</pre><button class="copy" data-c="c1">copy</button></div>
+      <span class="cmt"># or, without installing</span>
       <div class="cmd"><span class="p">$</span><pre id="c2">npx skillfold init &amp;&amp; npx skillfold install</pre><button class="copy" data-c="c2">copy</button></div>
       <p class="install-note">Private GitHub repos use your gh or git sign-in, or GITHUB_TOKEN.</p>
     </div>
