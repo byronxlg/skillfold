@@ -74,6 +74,8 @@ Composed skills combine declared skills into one generated SKILL.md, with their 
 ```yaml
 compose:
   reviewer:
+    # Written by you. The used skills' descriptions are not merged;
+    # if omitted, it defaults to "Composed skill combining code-review, testing."
     description: Review code changes together with their tests.
     use: [code-review, testing]
 ```
