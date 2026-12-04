@@ -191,7 +191,6 @@
     pin them in a lockfile, and install the same files for <b>Claude Code, Codex, and Cursor</b> on every machine.</p>
   <div class="cta">
     <a class="btn btn-primary" href="#install">Install <span class="g">&#8595;</span></a>
-    <a class="btn" href="https://github.com/byronxlg/skillfold" target="_blank" rel="noopener">Source <span class="g">&#8599;</span></a>
   </div>
 
   <div class="brag">
@@ -235,9 +234,9 @@ lockfile: skillfold.lock
   </div>
   <div class="feats">
     <div class="feat"><h3><span class="ix">01</span>Pinned</h3><p>Remote skills are pinned to a commit SHA or exact version, plus a sha256 hash. <code>install</code> never moves a pin; <code>update</code> does. <code>install --frozen</code> fails on any drift, like <code>npm ci</code>.</p></div>
-    <div class="feat"><h3><span class="ix">02</span>Any source, any agent</h3><p>Local directories, GitHub, or npm. Install to Claude Code, Codex, and Cursor from one manifest with <code>targets</code>.</p></div>
-    <div class="feat"><h3><span class="ix">03</span>Composition</h3><p>Combine several skills into one generated SKILL.md. Supporting files and <code>allowed-tools</code> come along.</p></div>
-    <div class="feat"><h3><span class="ix">04</span>Checked and safe</h3><p><code>skillfold check</code> verifies offline that manifest, lockfile, and installed files agree; add <code>uses: byronxlg/skillfold@main</code> to CI. Skillfold only touches directories named in the lockfile.</p></div>
+    <div class="feat"><h3><span class="ix">02</span>Composition</h3><p>Combine several skills into one generated SKILL.md. Supporting files and <code>allowed-tools</code> come along.</p></div>
+    <div class="feat"><h3><span class="ix">03</span>Checked in CI</h3><p><code>skillfold check</code> verifies offline that manifest, lockfile, and installed files agree, and exits nonzero if not. In GitHub Actions: <code>uses: byronxlg/skillfold@main</code>.</p></div>
+    <div class="feat"><h3><span class="ix">04</span>Safe</h3><p>Skillfold never overwrites or deletes a skill directory it did not install, unless you pass <code>--force</code>.</p></div>
   </div>
 </section>
 
@@ -262,7 +261,6 @@ lockfile: skillfold.lock
   <span class="c-key">code-review</span>: npm:skillfold/code-review
   <span class="c-key">testing</span>: npm:skillfold/testing<span class="c-pin">@2.9.0</span>
 
-<span class="c-cmt"># one generated skill from several</span>
 <span class="c-key">compose</span>:
   <span class="c-key">reviewer</span>:
     <span class="c-key">use</span>: [code-review, testing]
@@ -312,9 +310,9 @@ lockfile: skillfold.lock
     </div>
     <div class="split-right">
       <span class="sec-label">Publish your own</span>
-      <p>Any GitHub repo with a SKILL.md directory is already a source. To make skills
-        searchable, publish an npm package with an <code>agentskills</code> map and the
-        <code>skillfold-skill</code> keyword so <code>skillfold search</code> finds it.</p>
+      <p>Any GitHub repo with a SKILL.md directory is already a source. To appear in
+        <code>skillfold search</code>, publish an npm package with an <code>agentskills</code>
+        map and the <code>skillfold-skill</code> keyword.</p>
       <a class="alink" href="https://github.com/byronxlg/skillfold/blob/main/docs/publishing.md" target="_blank" rel="noopener">Publishing guide &#8599;</a>
     </div>
   </div>
