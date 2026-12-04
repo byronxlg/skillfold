@@ -22,29 +22,36 @@
   }
 
   /* ---- hero ---- */
-  header.hero { padding-top: 64px; }
+  header.hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 44px; align-items: center; padding-top: 64px; padding-bottom: 64px;
+  }
   h1 {
-    font-size: clamp(30px, 4.6vw, 46px); line-height: 1.12; margin: 18px 0 0;
-    letter-spacing: -1px; font-weight: 600; max-width: 22ch;
+    font-size: clamp(30px, 4.2vw, 44px); line-height: 1.12; margin: 0;
+    letter-spacing: -1px; font-weight: 600; max-width: 16ch;
   }
   h1 .u { color: var(--accent); }
-  .sub { max-width: 66ch; margin: 20px 0 0; color: var(--dim); font-size: 15px; }
+  .sub { margin: 18px 0 0; color: var(--dim); font-size: 14.5px; }
   .sub b { color: var(--ink); font-weight: 500; }
-  .agent { margin-top: 28px; max-width: 76ch; border: 1px solid var(--line-2); border-radius: 6px; background: var(--bg-2); padding: 14px 18px 16px; }
-  .agent .sec-label { display: block; margin-bottom: 10px; }
-  .agent .cmd pre { line-height: 1.7; }
-  .cta { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .get { margin-top: 26px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .hero-copy { min-width: 0; }
+  .pill { min-width: 0; border: 1px solid var(--line-2); border-radius: 6px; background: var(--bg-2); padding: 9px 8px 9px 14px; align-items: center; }
+  .pill .copy { margin: 0; padding: 5px 9px; border-color: var(--line-2); color: var(--dim); }
+  .cmd.agent-line pre { white-space: nowrap; overflow-wrap: normal; overflow: hidden; text-overflow: ellipsis; color: var(--dim); }
+  .agent-line .tag {
+    flex-shrink: 0; font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--line-2); border-radius: 3px; padding: 1px 6px;
+  }
+  .hero .term-body pre { font-size: 12px; }
 
   /* ---- launch video ---- */
-  .brag { margin: 46px 0 0; }
+  .brag { margin: 0 0 56px; }
   .brag video {
     display: block; width: 100%; aspect-ratio: 16 / 9; height: auto;
     border: 1px solid var(--line-2); border-radius: 6px; background: var(--bg-2);
   }
-  .brag .term-caption { margin-top: 12px; }
 
   /* ---- terminal windows ---- */
-  .term-shell { margin: 46px 0 0; padding-bottom: 56px; }
   .term {
     border: 1px solid var(--line-2); border-radius: 6px;
     background: var(--bg-2); overflow: hidden;
@@ -138,16 +145,16 @@
 
   /* restrained load-in for the hero only */
   .hero > * { animation: rise .45s ease-out backwards; }
-  .hero > *:nth-child(2) { animation-delay: .05s; }
-  .hero > *:nth-child(3) { animation-delay: .1s; }
-  .hero > *:nth-child(4) { animation-delay: .15s; }
-  .hero > *:nth-child(5) { animation-delay: .2s; }
-  .hero > *:nth-child(6) { animation-delay: .25s; }
-  .hero > *:nth-child(7) { animation-delay: .3s; }
+  .hero > *:nth-child(2) { animation-delay: .12s; }
   @keyframes rise { from { opacity: 0; transform: translateY(7px); } }
 
+  @media (max-width: 1100px) {
+    header.hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 32px; padding-bottom: 44px; }
+    h1 { max-width: none; }
+  }
   @media (max-width: 900px) {
     .feats { grid-template-columns: 1fr; }
+    .nav-links a.keep i { display: none; }
     .keys-wrap { grid-template-columns: 1fr; }
     .keys-wrap .keyrow { flex-wrap: wrap; gap: 2px 12px; }
     .keys-wrap .dots { display: none; }
@@ -166,7 +173,7 @@
       <a href="#features"><i>01</i> Features</a>
       <a href="#manifest"><i>02</i> Manifest</a>
       <a href="#commands"><i>03</i> Commands</a>
-      <a href="#install"><i>04</i> Install</a>
+      <a class="keep" href="#install"><i>04</i> Install</a>
       <a class="keep" href="blog/">Blog</a>
       <a class="gh" href="https://github.com/byronxlg/skillfold" target="_blank" rel="noopener">GitHub &#8599;</a>
     </div>
@@ -176,46 +183,35 @@
 <div class="rail">
 
 <header class="hero">
-  <h1>Your agent skills, declared and pinned<span class="u">_</span></h1>
-  <p class="sub">Declare your agent skills (SKILL.md directories) and rules in one YAML file,
-    pin them in a lockfile, and install the same files for <b>Claude Code, Codex, and Cursor</b> on every machine.</p>
-  <div class="agent">
-    <span class="sec-label">Give this to your agent</span>
-    <div class="cmd"><pre id="c0">Set up skillfold in this project (docs: https://skillfold.botsmith.dev/llms.txt): run `npx skillfold init &amp;&amp; npx skillfold install`, read `.claude/skills/skillfold-cli/SKILL.md`, add the skills this project needs (the header of `skillfold.yaml` lists starters), then commit `skillfold.yaml` and `skillfold.lock`.</pre><button class="copy" data-c="c0">copy</button></div>
-  </div>
-  <div class="cta">
-    <a class="btn btn-primary" href="#install">Install <span class="g">&#8595;</span></a>
-  </div>
-
-  <div class="brag">
-    <video src="assets/brag.mp4" poster="assets/brag.jpg" width="1920" height="1080" muted autoplay loop playsinline controls preload="metadata"></video>
+  <div class="hero-copy">
+    <h1>Your agent skills, declared and pinned<span class="u">_</span></h1>
+    <p class="sub">Declare your agent skills (SKILL.md directories) and rules in one YAML file,
+      pin them in a lockfile, and install the same files for <b>Claude Code, Codex, and Cursor</b> on every machine.</p>
+    <div class="get">
+      <div class="cmd pill"><span class="p">$</span><pre id="hn">npm install -g skillfold</pre><button class="copy" data-c="hn">copy</button></div>
+      <div class="cmd pill agent-line"><span class="tag">agent</span><pre id="ha">Set up skillfold in this project (docs: https://skillfold.botsmith.dev/llms.txt): run `npx skillfold init &amp;&amp; npx skillfold install`, read `.claude/skills/skillfold-cli/SKILL.md`, add the skills this project needs (the header of `skillfold.yaml` lists starters), then commit `skillfold.yaml` and `skillfold.lock`.</pre><button class="copy" data-c="ha">copy</button></div>
+    </div>
   </div>
 
-  <div class="term-shell">
-    <div class="term">
-      <div class="term-body">
+  <div class="term">
+    <div class="term-body">
 <pre><span class="c-p">~/project $</span> cat skillfold.yaml
 <span class="c-key">skills</span>:
   <span class="c-key">commit-helper</span>: ./skills/commit-helper
-  <span class="c-key">frontend-design</span>: github:anthropics/skills/skills/frontend-design
   <span class="c-key">code-review</span>: npm:skillfold/code-review
   <span class="c-key">testing</span>: npm:skillfold/testing
 
 <span class="c-p">~/project $</span> skillfold install
   <span class="c-add">+</span> commit-helper            <span class="c-dim">./skills/commit-helper</span>
-  <span class="c-add">+</span> frontend-design          <span class="c-dim">github:anthropics/skills/skills/frontend-design -&gt;</span> <span class="c-pin">8f3a9c1</span>
   <span class="c-add">+</span> code-review              <span class="c-dim">npm:skillfold/code-review -&gt;</span> <span class="c-pin">2.9.0</span>
   <span class="c-add">+</span> testing                  <span class="c-dim">npm:skillfold/testing -&gt;</span> <span class="c-pin">2.9.0</span>
 
-4 installed, 0 unchanged <span class="c-dim">-&gt;</span> .claude/skills
+3 installed, 0 unchanged <span class="c-dim">-&gt;</span> .claude/skills
 lockfile: skillfold.lock
 
 <span class="c-p">~/project $</span> skillfold check
-<span class="c-add">ok:</span> 4 skills in sync</pre>
-      </div>
+<span class="c-add">ok:</span> 3 skills in sync</pre>
     </div>
-    <p class="term-caption">Commit skillfold.yaml and skillfold.lock; the installed directories can be gitignored.
-      Teammates run <code>skillfold install</code> and get the same skills.</p>
   </div>
 </header>
 
@@ -223,12 +219,17 @@ lockfile: skillfold.lock
   <div class="sec-head">
     <span class="sec-label"><i>01</i>Features</span>
     <h2>Skills, treated like dependencies</h2>
+    <p class="lead">Commit skillfold.yaml and skillfold.lock; the installed directories can be gitignored.
+      Teammates run <code>skillfold install</code> and get the same skills.</p>
   </div>
   <div class="feats">
     <div class="feat"><h3><span class="ix">01</span>Pinned</h3><p>Remote skills are pinned to a commit SHA or exact version, plus a sha256 hash. <code>install</code> keeps existing pins; <code>update</code> moves them.</p></div>
-    <div class="feat"><h3><span class="ix">02</span>Composition</h3><p>Combine several skills into one generated SKILL.md, such as a reviewer built from your code-review and testing skills. Supporting files come along.</p></div>
+    <div class="feat"><h3><span class="ix">02</span>Safe</h3><p>Hand-written skills can sit next to managed ones. Skillfold never overwrites or deletes a directory it did not install, unless you pass <code>--force</code>.</p></div>
     <div class="feat"><h3><span class="ix">03</span>Checked in CI</h3><p><code>skillfold install --frozen</code> installs exactly what the lockfile pins and fails on any drift or hash mismatch, like <code>npm ci</code>. If you commit the installed files instead, <code>skillfold check</code> verifies them offline.</p></div>
-    <div class="feat"><h3><span class="ix">04</span>Safe</h3><p>Hand-written skills can sit next to managed ones. Skillfold never overwrites or deletes a directory it did not install, unless you pass <code>--force</code>.</p></div>
+    <div class="feat"><h3><span class="ix">04</span>Composition</h3><p>Combine several skills into one generated SKILL.md, such as a reviewer built from your code-review and testing skills. Supporting files come along.</p></div>
+  </div>
+  <div class="brag">
+    <video src="assets/brag.mp4" poster="assets/brag-poster.jpg" width="1920" height="1080" muted autoplay loop playsinline controls preload="metadata"></video>
   </div>
 </section>
 
@@ -293,9 +294,10 @@ lockfile: skillfold.lock
   </div>
   <div class="split">
     <div class="split-left code-block">
-      <div class="cmd"><span class="p">$</span><pre id="c1">npm install -g skillfold</pre><button class="copy" data-c="c1">copy</button></div>
-      <span class="cmt"># or, without installing</span>
-      <div class="cmd"><span class="p">$</span><pre id="c2">npx skillfold init &amp;&amp; npx skillfold install</pre><button class="copy" data-c="c2">copy</button></div>
+      <span class="cmt"># give this to your agent</span>
+      <div class="cmd"><span class="p">&gt;</span><pre id="i1">Set up skillfold in this project (docs: https://skillfold.botsmith.dev/llms.txt): run `npx skillfold init &amp;&amp; npx skillfold install`, read `.claude/skills/skillfold-cli/SKILL.md`, add the skills this project needs (the header of `skillfold.yaml` lists starters), then commit `skillfold.yaml` and `skillfold.lock`.</pre><button class="copy" data-c="i1">copy</button></div>
+      <span class="cmt"># or install it yourself</span>
+      <div class="cmd"><span class="p">$</span><pre id="i2">npm install -g skillfold</pre><button class="copy" data-c="i2">copy</button></div>
       <p class="install-note">Private GitHub repos use your gh or git sign-in, or GITHUB_TOKEN.</p>
     </div>
     <div class="split-right">
