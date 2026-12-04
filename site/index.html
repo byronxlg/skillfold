@@ -23,11 +23,6 @@
 
   /* ---- hero ---- */
   header.hero { padding-top: 64px; }
-  .hero-spec {
-    position: absolute; top: 66px; right: 52px; text-align: right;
-    font-size: 11px; line-height: 2; color: var(--dim);
-  }
-  .hero-spec b { color: var(--ink); font-weight: 500; }
   .ps1 { font-size: 13px; color: var(--dim); }
   .ps1 .p { color: var(--accent); }
   .caret { display: inline-block; width: 8px; height: 15px; background: var(--dim);
@@ -41,13 +36,6 @@
   .sub { max-width: 66ch; margin: 20px 0 0; color: var(--dim); font-size: 15px; }
   .sub b { color: var(--ink); font-weight: 500; }
   .cta { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
-  .hero-meta {
-    margin-top: 26px; font-size: 10.5px; letter-spacing: 1.8px; text-transform: uppercase;
-    color: var(--faint); display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
-  }
-  .hero-meta .d { color: var(--line-2); }
-  .hero-meta .lock { color: var(--amber); }
-  .hero-meta .hm { white-space: nowrap; }
 
   /* ---- launch video ---- */
   .brag { margin: 46px 0 0; }
@@ -89,7 +77,7 @@
 
   /* ---- features: shared-border grid ---- */
   .feats {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
     background: var(--line); border: 1px solid var(--line);
     margin: 0 0 56px;
   }
@@ -98,12 +86,14 @@
   .feat .ix { font-size: 11px; color: var(--accent); font-weight: 400; margin-right: 9px; }
   .feat h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; letter-spacing: -0.2px; }
   .feat p { margin: 0; color: var(--dim); font-size: 13px; line-height: 1.6; }
-  .feat .lock { color: var(--amber); }
 
   /* ---- manifest split ---- */
   .split { display: grid; grid-template-columns: 3fr 2fr; gap: 0; border: 1px solid var(--line); margin: 0 0 56px; }
   .split > * { min-width: 0; }
   .split-left { padding: 26px 30px 30px; overflow-x: auto; }
+  .split.one { grid-template-columns: 1fr; margin-bottom: 0; }
+  #manifest .term-caption { margin-bottom: 56px; }
+  .term-caption code { color: var(--ink); font-family: var(--mono); font-style: normal; }
   .split-left pre { margin: 0; font-family: var(--mono); font-size: 12.5px; line-height: 1.8; color: var(--ink); }
   .split-right { border-left: 1px solid var(--line); padding: 26px 30px 30px; background: var(--bg-2); }
   .split-right .sec-label { display: block; margin-bottom: 12px; }
@@ -154,11 +144,6 @@
   .copy.ok, .cmd:hover .copy.ok { color: var(--green); border-color: var(--green); }
   .install-note { margin: 22px 0 0; color: var(--faint); font-size: 12px; }
 
-  /* ---- ci note ---- */
-  .disc { padding-top: 34px; padding-bottom: 34px; }
-  .disc p { margin: 0; color: var(--dim); font-size: 12px; max-width: 100ch; }
-  .disc .lbl { color: var(--amber); letter-spacing: 1.5px; font-size: 10.5px; text-transform: uppercase; margin-right: 10px; }
-  .disc code { color: var(--ink); font-family: var(--mono); }
 
   /* restrained load-in for the hero only */
   .hero > * { animation: rise .45s ease-out backwards; }
@@ -171,7 +156,6 @@
   @keyframes rise { from { opacity: 0; transform: translateY(7px); } }
 
   @media (max-width: 900px) {
-    .hero-spec, .term-bar .meta { display: none; }
     .feats { grid-template-columns: 1fr; }
     .keys-wrap { grid-template-columns: 1fr; }
     .split { grid-template-columns: 1fr; }
@@ -198,34 +182,23 @@
 <div class="rail">
 
 <header class="hero">
-  <div class="hero-spec">Claude Code &middot; Codex &middot; Cursor<br>macOS &middot; Linux &middot; Windows<br>Node <b>20+</b></div>
   <p class="ps1"><span class="p">~/project $</span> skillfold install<span class="caret"></span></p>
   <h1>Your skills, declared. Installed anywhere<span class="u">_</span></h1>
-  <p class="sub">One YAML file declares every skill and rule your project uses &mdash; local, GitHub, or npm.
-    A lockfile pins <b>exact revisions with content hashes</b>. One command installs them for
-    <b>Claude Code, Codex, and Cursor</b>, byte-identical on every machine.</p>
+  <p class="sub">Declare skills and rules in one YAML file, pin them in a lockfile,
+    and install the exact same files for <b>Claude Code, Codex, and Cursor</b> on every machine.</p>
   <div class="cta">
     <a class="btn btn-primary" href="#install">Install <span class="g">&#8595;</span></a>
     <a class="btn" href="https://github.com/byronxlg/skillfold" target="_blank" rel="noopener">Source <span class="g">&#8599;</span></a>
   </div>
-  <p class="hero-meta">
-    <span class="hm">one yaml file <span class="d">/</span></span>
-    <span class="hm"><span class="lock">lockfile</span>-exact installs <span class="d">/</span></span>
-    <span class="hm">offline check <span class="d">/</span></span>
-    <span class="hm">mit licensed <span class="d">/</span></span>
-    <span class="hm">one dependency</span>
-  </p>
 
   <div class="brag">
     <video src="assets/brag.mp4" poster="assets/brag.jpg" width="1920" height="1080" muted autoplay loop playsinline controls preload="metadata"></video>
-    <p class="term-caption">Skillfold in 20 seconds: declare, install, commit the lockfile.</p>
   </div>
 
   <div class="term-shell">
     <div class="term">
       <div class="term-bar">
         <span class="t"><span class="rec">&#9679;</span>skillfold &mdash; declare, pin, install</span>
-        <span class="meta">skillfold.yaml &middot; skillfold.lock &middot; .claude/skills</span>
       </div>
       <div class="term-body">
 <pre><span class="c-p">~/project $</span> cat skillfold.yaml
@@ -254,8 +227,7 @@ lockfile: skillfold.lock
 <span class="c-add">ok:</span> 5 skills in sync</pre>
       </div>
     </div>
-    <p class="term-caption">Declare &#8594; install &#8594; commit the lockfile. Teammates run
-      <a href="#commands">skillfold install</a> and get byte-identical skills.</p>
+    <p class="term-caption">Commit both files. Teammates run <code>skillfold install</code> and get the same skills.</p>
   </div>
 </header>
 
@@ -263,16 +235,12 @@ lockfile: skillfold.lock
   <div class="sec-head">
     <span class="sec-label"><i>01</i>Features</span>
     <h2>Skills, treated like dependencies</h2>
-    <p class="lead">Your skills directory stops being copy-paste state
-      and becomes a build product: declared, pinned, reproducible.</p>
   </div>
   <div class="feats">
-    <div class="feat"><h3><span class="ix">01</span>Declare in YAML</h3><p>One manifest maps skill and rule names to sources. Rename, swap, or remove one by editing a line, not by shuffling directories.</p></div>
-    <div class="feat"><h3><span class="ix">02</span>Lockfile pins</h3><p>Every remote skill is pinned to a full commit SHA or exact version, plus a sha256 hash over every file. <span class="lock">skillfold.lock</span> is committed; installs repeat byte-for-byte.</p></div>
-    <div class="feat"><h3><span class="ix">03</span>Any source, any agent</h3><p>Local directories, <code>github:owner/repo/path@ref</code>, or <code>npm:package/skill@version</code>. Install to Claude Code, Codex, and Cursor from the same manifest with <code>targets</code>.</p></div>
-    <div class="feat"><h3><span class="ix">04</span>Composition</h3><p>Composed skills concatenate other skills into one generated SKILL.md &mdash; recursive, cycle-checked, regenerated whenever inputs change. Supporting files and allowed-tools come along.</p></div>
-    <div class="feat"><h3><span class="ix">05</span>Drift detection</h3><p><code>skillfold check</code> verifies manifest, lockfile, and installed files agree &mdash; fully offline, nonzero exit for CI. A one-line GitHub Action ships with the repo.</p></div>
-    <div class="feat"><h3><span class="ix">06</span>Safe by design</h3><p>Skillfold only touches directories named in the lockfile. Hand-authored skills sitting next to managed ones are never overwritten or pruned.</p></div>
+    <div class="feat"><h3><span class="ix">01</span>Pinned</h3><p>Remote skills are pinned to a commit SHA or exact version, plus a sha256 hash. <code>install</code> never moves a pin; <code>update</code> does. <code>install --frozen</code> fails on any drift, like <code>npm ci</code>.</p></div>
+    <div class="feat"><h3><span class="ix">02</span>Any source, any agent</h3><p>Local directories, GitHub, or npm. Install to Claude Code, Codex, and Cursor from one manifest with <code>targets</code>.</p></div>
+    <div class="feat"><h3><span class="ix">03</span>Composition</h3><p>Combine several skills into one generated SKILL.md. Supporting files and <code>allowed-tools</code> come along.</p></div>
+    <div class="feat"><h3><span class="ix">04</span>Checked and safe</h3><p><code>skillfold check</code> verifies offline that manifest, lockfile, and installed files agree; add <code>uses: byronxlg/skillfold@main</code> to CI. Skillfold only touches directories named in the lockfile.</p></div>
   </div>
 </section>
 
@@ -280,24 +248,24 @@ lockfile: skillfold.lock
   <div class="sec-head">
     <span class="sec-label"><i>02</i>Manifest</span>
     <h2>One file, three kinds of sources</h2>
-    <p class="lead">A trailing <code>@ref</code> after the last <code>/</code> pins a version:
-      a tag, branch, or commit SHA on GitHub; an exact version or dist-tag on npm, or
-      <code>@installed</code> to follow the version of the package your project has installed.
-      Unpinned sources are held steady by the lockfile once resolved.</p>
+    <p class="lead">A trailing <code>@ref</code> pins a tag, branch, or SHA on GitHub, or a version on npm.
+      <code>@installed</code> follows the version your project has installed.</p>
   </div>
-  <div class="split">
+  <div class="split one">
     <div class="split-left">
 <pre><span class="c-cmt"># skillfold.yaml</span>
 <span class="c-key">skills</span>:
   <span class="c-cmt"># local directory, relative to the manifest</span>
   <span class="c-key">commit-helper</span>: ./skills/commit-helper
 
-  <span class="c-cmt"># GitHub: owner/repo/path, pinned to a tag</span>
-  <span class="c-key">code-review</span>: github:anthropics/skills/code-review<span class="c-pin">@v1.2.0</span>
+  <span class="c-cmt"># GitHub: owner/repo/path, optionally @ref</span>
+  <span class="c-key">frontend-design</span>: github:anthropics/skills/skills/frontend-design<span class="c-pin">@main</span>
 
-  <span class="c-cmt"># npm package, agentskills map or subpath</span>
+  <span class="c-cmt"># npm: package/skill, optionally @version</span>
+  <span class="c-key">code-review</span>: npm:skillfold/code-review
   <span class="c-key">testing</span>: npm:skillfold/testing<span class="c-pin">@2.9.0</span>
 
+<span class="c-cmt"># one generated skill from several</span>
 <span class="c-key">compose</span>:
   <span class="c-key">reviewer</span>:
     <span class="c-key">use</span>: [code-review, testing]
@@ -306,42 +274,26 @@ lockfile: skillfold.lock
 <span class="c-key">rules</span>:
   <span class="c-key">code-style</span>: ./rules/code-style.md
 
-<span class="c-cmt"># install for every agent you use</span>
 <span class="c-key">targets</span>: [claude, codex, cursor]</pre>
     </div>
-    <div class="split-right">
-      <span class="sec-label">The lockfile</span>
-      <p><code>skillfold install</code> writes <code>skillfold.lock</code>: the full commit SHA
-        or exact version each skill resolved to, and a sha256 content hash over all of its
-        files. Installs reuse pins &mdash; only <code>skillfold update</code> moves them.</p>
-      <p><code>skillfold install --frozen</code> is the CI mode: it fails on any
-        manifest/lockfile drift and verifies every hash, like <code>npm ci</code>.</p>
-      <p>Global mode (<code>-g</code>) keeps a personal manifest in <code>~/.config/skillfold</code>
-        and installs to <code>~/.claude/skills</code> the same way, so your skills follow your
-        dotfiles to every machine.</p>
-      <a class="alink" href="https://github.com/byronxlg/skillfold/blob/main/docs/manifest.md" target="_blank" rel="noopener">Manifest reference &#8599;</a>
-    </div>
   </div>
+  <p class="term-caption"><a href="https://github.com/byronxlg/skillfold/blob/main/docs/manifest.md" target="_blank" rel="noopener">Manifest reference</a></p>
 </section>
 
 <section id="commands">
   <div class="sec-head">
     <span class="sec-label"><i>03</i>Commands</span>
-    <h2>A small CLI, one job each</h2>
-    <p class="lead">Everything is also available programmatically:
-      <code>import { resolveManifest } from "skillfold"</code>.</p>
+    <h2>Commands</h2>
   </div>
   <div class="keys-wrap">
     <div class="keyrow"><span class="cmd-name">init</span><span class="dots"></span><span class="act">scaffold a starter manifest</span></div>
     <div class="keyrow"><span class="cmd-name">add <span class="arg">&lt;source&gt;</span></span><span class="dots"></span><span class="act">add a skill and install it</span></div>
     <div class="keyrow"><span class="cmd-name">remove <span class="arg">&lt;name&gt;</span></span><span class="dots"></span><span class="act">remove and uninstall</span></div>
     <div class="keyrow"><span class="cmd-name">install <span class="arg">[--frozen]</span></span><span class="dots"></span><span class="act">install everything, write the lockfile</span></div>
-    <div class="keyrow"><span class="cmd-name">update <span class="arg">[name...]</span></span><span class="dots"></span><span class="act">re-resolve moving refs</span></div>
-    <div class="keyrow"><span class="cmd-name">check</span><span class="dots"></span><span class="act">verify sync, offline &middot; CI-ready</span></div>
+    <div class="keyrow"><span class="cmd-name">update <span class="arg">[name...]</span></span><span class="dots"></span><span class="act">move pins to the latest refs</span></div>
+    <div class="keyrow"><span class="cmd-name">check</span><span class="dots"></span><span class="act">verify everything agrees (CI)</span></div>
     <div class="keyrow"><span class="cmd-name">list</span><span class="dots"></span><span class="act">status of every skill</span></div>
-    <div class="keyrow"><span class="cmd-name">info <span class="arg">&lt;name&gt;</span></span><span class="dots"></span><span class="act">source, pin, hash, install path</span></div>
-    <div class="keyrow"><span class="cmd-name">search <span class="arg">[query]</span></span><span class="dots"></span><span class="act">find skill packages on npm</span></div>
-    <div class="keyrow"><span class="cmd-name">-g, --global</span><span class="dots"></span><span class="act">user-level config instead</span></div>
+    <div class="keyrow"><span class="cmd-name">-g, --global</span><span class="dots"></span><span class="act">your user-level skills instead</span></div>
   </div>
 </section>
 
@@ -349,8 +301,7 @@ lockfile: skillfold.lock
   <div class="sec-head">
     <span class="sec-label"><i>04</i>Install</span>
     <h2>Get skillfold</h2>
-    <p class="lead">Node 20+. One dependency (a YAML parser). No daemon, no runtime,
-      nothing executes skill content.</p>
+    <p class="lead">Requires Node 20+.</p>
   </div>
   <div class="split">
     <div class="split-left code-block">
@@ -358,17 +309,13 @@ lockfile: skillfold.lock
       <div class="cmd"><span class="p">$</span><pre id="c1">npm install -g skillfold</pre><button class="copy" data-c="c1">copy</button></div>
       <span class="cmt"># or run it ad hoc</span>
       <div class="cmd"><span class="p">$</span><pre id="c2">npx skillfold init &amp;&amp; npx skillfold install</pre><button class="copy" data-c="c2">copy</button></div>
-      <span class="cmt"># verify in CI</span>
-      <div class="cmd"><span class="p">$</span><pre id="c3">npx skillfold check</pre><button class="copy" data-c="c3">copy</button></div>
-      <p class="install-note">Private GitHub sources use your gh or git sign-in, or GITHUB_TOKEN. Downloads are cached
-        in ~/.cache/skillfold, keyed by commit SHA / version, so repeat installs are offline.</p>
+      <p class="install-note">Private GitHub sources use your gh or git sign-in, or GITHUB_TOKEN.</p>
     </div>
     <div class="split-right">
       <span class="sec-label">Publish your own</span>
-      <p>Any repo with a SKILL.md directory is already a source. For versioned, discoverable
-        distribution, publish an npm package with an <code>agentskills</code> map and the
-        <code>skillfold-skill</code> keyword &mdash; then anyone can run
-        <code>skillfold add npm:your-pkg/your-skill</code>.</p>
+      <p>Any GitHub repo with a SKILL.md directory is already a source. To make skills
+        searchable, publish an npm package with an <code>agentskills</code> map and the
+        <code>skillfold-skill</code> keyword.</p>
       <a class="alink" href="https://github.com/byronxlg/skillfold/blob/main/docs/publishing.md" target="_blank" rel="noopener">Publishing guide &#8599;</a>
     </div>
   </div>
@@ -378,8 +325,7 @@ lockfile: skillfold.lock
   <div class="sec-head">
     <span class="sec-label"><i>05</i>Blog</span>
     <h2>Notes from the lockfile</h2>
-    <p class="lead">On agent configuration, skill distribution, and the supply chain
-      underneath them: what is happening in the ecosystem and what it means in practice.
+    <p class="lead">News on agent configuration and skill supply chains.
       <a class="alink" href="blog/">All posts</a>
       &middot; <a class="alink" href="feed.xml">RSS</a></p>
   </div>
@@ -404,17 +350,11 @@ lockfile: skillfold.lock
   <!-- skillfold:blog:end -->
 </section>
 
-<section class="disc">
-  <p><span class="lbl">CI</span> Add <code>uses: byronxlg/skillfold@main</code> to a workflow
-    (or run <code>npx skillfold check</code>) to fail builds when skillfold.yaml,
-    skillfold.lock, and the installed skills disagree. Fully offline; no tokens needed.</p>
-</section>
-
 </div><!-- /rail -->
 
 <footer>
   <div class="foot-in">
-    <div class="brand"><span class="prompt">&gt;_</span> <b>skillfold</b> &nbsp;<span style="color:var(--faint)">TypeScript + Node</span></div>
+    <div class="brand"><span class="prompt">&gt;_</span> <b>skillfold</b></div>
     <div class="foot-links">
       <a href="https://github.com/byronxlg/skillfold" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.npmjs.com/package/skillfold" target="_blank" rel="noopener">npm</a>
