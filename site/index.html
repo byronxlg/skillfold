@@ -42,6 +42,8 @@
     overflow: hidden; color: var(--dim); font-size: 12px; line-height: 1.6;
   }
   .agent-line { align-items: flex-start; }
+  .cmd.agent-line pre { cursor: pointer; }
+  .cmd.agent-line pre.open { display: block; -webkit-line-clamp: unset; line-clamp: unset; color: var(--ink); }
   .sub { max-width: 62ch; }
   .sec-head.bare { padding-bottom: 22px; }
   .sec-head.bare .lead { margin: 10px 0 0; }
@@ -154,7 +156,7 @@
     h1 { max-width: none; }
   }
   @media (max-width: 900px) {
-    .hero .term { mask-image: linear-gradient(90deg, #000 82%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); }
+    .hero .term.more { mask-image: linear-gradient(90deg, #000 82%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); }
     .split-left { padding: 20px 18px; }
   }
   @media (max-width: 900px) {
@@ -194,7 +196,7 @@
       in a lockfile, and install the same files for <b>Claude Code, Codex, and Cursor</b>.</p>
     <div class="get">
       <div class="cmd pill"><span class="p">$</span><pre id="hn">npm install -g skillfold</pre><button class="copy" data-c="hn">copy</button></div>
-      <div class="cmd pill agent-line"><span class="tag">agent</span><pre id="ha" title="Copy and paste into your coding agent">Set up skillfold in this project (docs: https://skillfold.botsmith.dev/llms.txt): run `npx skillfold init &amp;&amp; npx skillfold install`, read `.claude/skills/skillfold-cli/SKILL.md`, add the skills this project needs (the header of `skillfold.yaml` lists starters), then commit `skillfold.yaml` and `skillfold.lock`.</pre><button class="copy" data-c="ha">copy</button></div>
+      <div class="cmd pill agent-line"><span class="tag">agent</span><pre id="ha" tabindex="0" role="button" aria-expanded="false" title="Show the full prompt">Set up skillfold in this project (docs: https://skillfold.botsmith.dev/llms.txt): run `npx skillfold init &amp;&amp; npx skillfold install`, read `.claude/skills/skillfold-cli/SKILL.md`, add the skills this project needs (the header of `skillfold.yaml` lists starters), then commit `skillfold.yaml` and `skillfold.lock`.</pre><button class="copy" data-c="ha">copy</button></div>
     </div>
   </div>
 
@@ -297,9 +299,6 @@ lockfile: skillfold.lock
   </div>
   <div class="split">
     <div class="split-left code-block">
-      <span class="cmt"># give this to your agent</span>
-      <div class="cmd"><span class="p">&gt;</span><pre id="i1">Set up skillfold in this project (docs: https://skillfold.botsmith.dev/llms.txt): run `npx skillfold init &amp;&amp; npx skillfold install`, read `.claude/skills/skillfold-cli/SKILL.md`, add the skills this project needs (the header of `skillfold.yaml` lists starters), then commit `skillfold.yaml` and `skillfold.lock`.</pre><button class="copy" data-c="i1">copy</button></div>
-      <span class="cmt"># or install it yourself</span>
       <div class="cmd"><span class="p">$</span><pre id="i2">npm install -g skillfold</pre><button class="copy" data-c="i2">copy</button></div>
       <p class="install-note">Private GitHub repos use your gh or git sign-in, or GITHUB_TOKEN.</p>
     </div>
@@ -364,6 +363,17 @@ lockfile: skillfold.lock
 </footer>
 
 <script>
+  // Expand the agent prompt preview in place.
+  var ha = document.getElementById("ha");
+  function toggleHa() { var o = ha.classList.toggle("open"); ha.setAttribute("aria-expanded", o); }
+  ha.addEventListener("click", toggleHa);
+  ha.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleHa(); } });
+
+  // Fade the demo's right edge only while there is more to scroll to.
+  var term = document.querySelector(".hero .term"), tb = term.querySelector(".term-body");
+  function edge() { term.classList.toggle("more", tb.scrollLeft + tb.clientWidth < tb.scrollWidth - 4); }
+  tb.addEventListener("scroll", edge); addEventListener("resize", edge); edge();
+
   // Copy buttons on the install commands.
   document.querySelectorAll(".copy").forEach(function (b) {
     b.addEventListener("click", function () {
