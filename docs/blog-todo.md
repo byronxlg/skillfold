@@ -74,6 +74,12 @@ here - they belong in `CHANGELOG.md`.
 Every published post lands here. `ecosystem` lines name the story so the
 repeat check can match it.
 
+- [x] Claude Code cloud sessions now load skills from your repo. Whatever is
+  committed is what runs. (story: Claude Code 2.1.335 added cloud sessions
+  loading plugins in a repository's `.claude/skills`; 2.1.337 added
+  `/plugin install <git address>`; changelog undated, cited by version) -
+  2026-12-07,
+  site/blog/posts/2026-12-07-1-claude-code-cloud-sessions-load-repo-skills.md
 - [x] Claude Code now tells you which config files are broken. It cannot tell
   you which are stale. (story: Claude Code 2.1.327 added a `/status` list of
   broken agent, skill, command and output style files plus hook matchers that
