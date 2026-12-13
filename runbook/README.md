@@ -3,7 +3,7 @@ project: skillfold
 tier: 3
 owner: byron
 lifecycle: production
-reviewed: 2026-09-01
+reviewed: 2026-12-14
 ---
 
 # skillfold runbook
@@ -19,9 +19,11 @@ https://skillfold.botsmith.dev/ answers 200. If both hold, the project is health
 
 Nowhere of ours. The package is served by the npm registry, the site by GitHub Pages (built
 from `site/` by `docs.yml`, `build_type: workflow`), and every job runs on GitHub Actions in
-`byronxlg/skillfold`. No host on this Mac, no containers, no Doppler secrets. The one secret is
+`byronxlg/skillfold`. No host on this Mac, no containers, no Doppler secrets. The one secret in use is
 `CLAUDE_CODE_OAUTH_TOKEN`, a GitHub Actions secret in the repo used by `blog-post.yml`; npm
-publishing uses OIDC trusted publishing, so there is no npm token anywhere.
+publishing uses OIDC trusted publishing and reads no token. An `NPM_TOKEN` Actions secret
+(set 2026-03-19) is still in the repo but no workflow reads it; removing it is a credential
+change and needs Byron's go.
 
 The site's hostname is `skillfold.botsmith.dev` (since 2026-10-09, management D57): the Pages
 custom domain is set in the repo's Pages settings and pinned by `site/CNAME`; the DNS record
@@ -33,7 +35,7 @@ custom domain is set in the repo's Pages settings and pinned by `site/CNAME`; th
 
 | Indicator | Target | Window | Measured by |
 | --- | --- | --- | --- |
-| A published GitHub release is on npm within 1 h | every release | per release | `npm view skillfold version` equals `git describe --tags --abbrev=0`; `publish.yml` run green |
+| A `package.json` version merged to `main` is on npm, tagged and released within 1 h | every release | per release | `npm view skillfold version` equals `git describe --tags --abbrev=0`; `publish.yml` run green |
 | https://skillfold.botsmith.dev/ returns 200 | 99% of checks | 30 days | `curl -s -o /dev/null -w '%{http_code}' https://skillfold.botsmith.dev/` |
 | The weekly blog post ran within 2x its cadence (14 days) | every fortnight | rolling | newest `blog-post.yml` run under 14 days old and not `failure` |
 
@@ -54,7 +56,9 @@ No off-host monitor and none is required at tier 3. Two things CI cannot tell yo
   with `gh workflow enable blog-post.yml`.
 - Commits and PRs created with `GITHUB_TOKEN` (the blog run's merges) do not trigger `ci.yml`
   or `docs.yml`. The blog run tests before merging and dispatches `docs.yml` itself, so a green
-  `docs.yml` run shortly after each blog run is the evidence the site was rebuilt.
+  `docs.yml` run shortly after each blog run is the evidence the site was rebuilt. GitHub
+  still lists a `ci.yml` `pull_request` run for each blog PR, with no jobs and conclusion
+  `failure` (every blog PR from 2026-11-02 to 2026-12-07); it is not a test failure.
 
 The weekly fleet review (`bin/fleet check` in the management repo) runs the objective checks
 above by hand.
@@ -73,9 +77,9 @@ objectives table above is the whole health check, and rollback lives in `updates
 
 | What | Where it runs | When | Notes |
 | --- | --- | --- | --- |
-| Weekly blog post (`blog-post.yml`) | github-actions | `17 7 * * 1` (Mon 07:17 UTC) | writes a post, opens and merges its own PR, dispatches `docs.yml`; fails on purpose if nothing shipped |
-| CI (`ci.yml`) | github-actions | push to `main`, PRs to `main` | Node 20 and 22 matrix: typecheck, tests, blog build, `install --frozen`, `check`, build |
-| Publish to npm (`publish.yml`) | github-actions | GitHub release published, or manual dispatch | OIDC trusted publishing with provenance |
+| Weekly blog post (`blog-post.yml`) | github-actions | `17 7 * * 1` (Mon 07:17 UTC) | the model's job writes a post and opens a PR; the `ship` job (shell, no model) merges it if the diff is post-only and dispatches `docs.yml`; fails on purpose if nothing shipped |
+| CI (`ci.yml`) | github-actions | push to `main`, PRs to `main` | Node 20 and 22 matrix: typecheck, tests, blog build, `install --frozen`, `check`, build; on PRs also `release-check` (`scripts/release-check.sh`) |
+| Publish to npm (`publish.yml`) | github-actions | every push to `main`, GitHub release published, or manual dispatch | publishes only when npm lacks the `package.json` version, then tags and creates the release; OIDC trusted publishing with provenance |
 | Deploy Docs (`docs.yml`) | github-actions | push to `main` touching `site/**`, `scripts/build-blog.ts`, `package*.json`, or the workflow; manual dispatch | builds `site/blog/` then deploys the `site/` artifact to Pages |
 
 ## Dashboards and logs
