@@ -1,6 +1,6 @@
 ---
 project: skillfold
-reviewed: 2026-09-01
+reviewed: 2026-12-14
 deploy_path: tag
 rollback_minutes: 15
 ---
@@ -13,7 +13,7 @@ not have that version yet, then tags `vX.Y.Z` and creates the GitHub release. CI
 `release-check` job fails a PR that changes `src/**` (tests aside), `library/**` or
 `skillfold.schema.json` without a version bump and a matching `CHANGELOG.md` section, so `main`
 cannot run ahead of npm (it did between 2.0.0 and 2.3.0, and again for #597 before 2.9.0). The
-docs site ships on every merge that touches `site/`, plus a manual dispatch after each blog run.
+docs site ships on every merge that touches `site/`, plus a `docs.yml` dispatch by the `ship` job of each blog run.
 The GitHub Action (`action.yml`) is consumed by other repos at `@main`, so it is live the moment
 it merges, with no release step at all.
 
@@ -114,4 +114,4 @@ is a normal PR.
 - `library/` skills and the `agentskills` map in `package.json`. Renaming or removing an entry
   breaks `npm:skillfold/<name>` sources in other people's manifests at their next `update`.
 - `blog-post.yml`. It merges its own PRs with `contents: write`; widen the "post-only diff"
-  guard in the prompt with care, and keep the ship check so a silent no-op run still fails.
+  guard in the `ship` job with care, and keep the ship check so a silent no-op run still fails.
