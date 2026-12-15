@@ -74,6 +74,14 @@ here - they belong in `CHANGELOG.md`.
 Every published post lands here. `ecosystem` lines name the story so the
 repeat check can match it.
 
+- [x] Claude Code now holds back marketplace edits and skips oversized skill
+  files. Neither tells you what you are running. (story: Claude Code 2.1.340,
+  December 8, 2026, made most edits to a third-party plugin's marketplace
+  listing reach users only with a new version or reinstall and stopped
+  loading skills, commands and agents with over 64 KB of frontmatter;
+  2.1.345, December 10, 2026, made auto mode ignore approvals from hooks of
+  skills, commands and agents) - 2026-12-15,
+  site/blog/posts/2026-12-15-1-claude-code-marketplace-edits-and-frontmatter-limit.md
 - [x] Claude Code cloud sessions now load skills from your repo. Whatever is
   committed is what runs. (story: Claude Code 2.1.335 added cloud sessions
   loading plugins in a repository's `.claude/skills`; 2.1.337 added
