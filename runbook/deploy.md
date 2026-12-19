@@ -69,7 +69,7 @@ and the newest post is listed.
 
 ## Rollback
 
-There is no `diagnose.md` at tier 3; this is the whole rollback story.
+Finding what broke is in [diagnose.md](diagnose.md); this is how to undo it.
 
 - npm: a published version cannot be unpublished after 72 h and should not be before. Mark it
   `npm deprecate skillfold@X.Y.Z "reason, use X.Y.Z+1"` (needs an npm login with publish rights;
