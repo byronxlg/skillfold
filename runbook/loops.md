@@ -123,7 +123,7 @@ Still open, none of them a workflow edit:
 
 ## Signals
 
-| Signal | Recorded in | Acts when | health.md |
+| Signal | Recorded in | Acts when | health-check.md |
 | --- | --- | --- | --- |
 | Turns and wall time against cap | result JSON in the Actions log (`num_turns`; 19 on 2026-11-16), job duration | not acted on | none (tier 3) |
 | Spend against cap, cost per finished item | result JSON `total_cost_usd` ($0.27 on 2026-11-16) | not acted on | none |
