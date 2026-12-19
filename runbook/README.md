@@ -65,13 +65,16 @@ above by hand.
 
 ## Files
 
-| Question | File |
+| File | |
 | --- | --- |
-| How do changes reach npm and the site, how do I roll back? | [updates.md](updates.md) |
-| What may the blog agent do, and how is it stopped? | [loops.md](loops.md) |
+| [change.md](change.md) | How to make a change |
+| [deploy.md](deploy.md) | How to release it |
+| [escalation.md](escalation.md) | Who to tell |
 
-Tier 3 does not carry `health.md`, `recovery.md`, `dependencies.md` or `incidents/`; the
-objectives table above is the whole health check, and rollback lives in `updates.md`.
+Reference: [loops.md](loops.md) (what agents may do here).
+
+Tier 3 does not carry `health-check.md`, `diagnose.md`, `dependencies.md` or `incidents/`; the
+objectives table above is the whole health check, and rollback lives in `deploy.md`.
 
 ## Schedules
 

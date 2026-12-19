@@ -5,7 +5,7 @@ deploy_path: tag
 rollback_minutes: 15
 ---
 
-# Updates
+# How to release it
 
 Two things ship and they ship differently. The npm package ships on the merge that bumps
 `version` in `package.json`: `publish.yml` runs on every push to `main`, publishes when npm does
@@ -69,7 +69,7 @@ and the newest post is listed.
 
 ## Rollback
 
-There is no `recovery.md` at tier 3; this is the whole rollback story.
+There is no `diagnose.md` at tier 3; this is the whole rollback story.
 
 - npm: a published version cannot be unpublished after 72 h and should not be before. Mark it
   `npm deprecate skillfold@X.Y.Z "reason, use X.Y.Z+1"` (needs an npm login with publish rights;
@@ -99,19 +99,3 @@ None of this is automated today (no dependabot config); the fleet review is the 
 No runtime switches. The only behavioural knobs are in the repo: the blog cron line and
 `--max-turns 150` in `blog-post.yml`, and `targets` in `skillfold.yaml`. Changing any of them
 is a normal PR.
-
-## Things that are risky to change
-
-- `action.yml`. Every consumer references `byronxlg/skillfold@main`, so a broken composite
-  action fails other repos' CI within the hour and there is no version to pin them back to.
-  Test it from a scratch repo (`uses: byronxlg/skillfold@<branch>`) before merging, and keep
-  its inputs backwards compatible.
-- The manifest and lockfile formats (`src/manifest.ts`, `src/lock.ts`, `skillfold.schema.json`).
-  Every user's committed `skillfold.yaml` and `skillfold.lock` must keep parsing, and
-  `install --frozen` in their CI must keep passing. A hash or pin format change is a major
-  release with a migration note in `CHANGELOG.md` (v2.1.0 is the precedent: renamed and
-  composed skills re-hashed, and users had to run a non-frozen install once).
-- `library/` skills and the `agentskills` map in `package.json`. Renaming or removing an entry
-  breaks `npm:skillfold/<name>` sources in other people's manifests at their next `update`.
-- `blog-post.yml`. It merges its own PRs with `contents: write`; widen the "post-only diff"
-  guard in the `ship` job with care, and keep the ship check so a silent no-op run still fails.
