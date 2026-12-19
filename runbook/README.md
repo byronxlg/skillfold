@@ -3,7 +3,7 @@ project: skillfold
 tier: 3
 owner: byron
 lifecycle: production
-reviewed: 2026-12-14
+reviewed: 2026-12-19
 ---
 
 # skillfold runbook
@@ -12,8 +12,8 @@ Skillfold is a declarative skill manager for Claude Code, Codex, and Cursor: `sk
 skills and rules, `skillfold.lock` pins them, `skillfold install` puts them in place. It ships
 as the npm package `skillfold`, a docs site with a weekly blog, and a composite GitHub Action
 (`byronxlg/skillfold@main`) that other repos run in CI. Tier 3: there is nothing to keep alive.
-"Live" means `npm view skillfold version` matches the latest `v*` tag and
-https://skillfold.botsmith.dev/ answers 200. If both hold, the project is healthy.
+"Live" means npm serves the latest `v*` tag and the site answers 200: the checks are in
+[health-check.md](health-check.md).
 
 ## Where it runs
 
@@ -48,20 +48,12 @@ repo is the source of truth and every published version stays on npm.
 | --- | --- | --- | --- | --- | --- |
 | CI only (`ci.yml`, `publish.yml`, `docs.yml`, `blog-post.yml`) | GitHub Actions | on push, release, or the blog cron | the run itself | GitHub's scheduled-workflow failure email for `blog-post.yml`; nothing else pages | [actions](https://github.com/byronxlg/skillfold/actions) |
 
-No off-host monitor and none is required at tier 3. Two things CI cannot tell you:
+No off-host monitor and none is required at tier 3. What a red run means, and the two things
+CI cannot tell you (a switched-off blog cron, the empty `ci.yml` run on each blog PR), are in
+[diagnose.md](diagnose.md).
 
-- GitHub disables a scheduled workflow after 60 days without repository activity. The blog
-  cron commits to `main` weekly, so it keeps itself alive, but if it fails for 60 days in a
-  row it is silently switched off. `gh workflow view blog-post.yml` shows the state; re-enable
-  with `gh workflow enable blog-post.yml`.
-- Commits and PRs created with `GITHUB_TOKEN` (the blog run's merges) do not trigger `ci.yml`
-  or `docs.yml`. The blog run tests before merging and dispatches `docs.yml` itself, so a green
-  `docs.yml` run shortly after each blog run is the evidence the site was rebuilt. GitHub
-  still lists a `ci.yml` `pull_request` run for each blog PR, with no jobs and conclusion
-  `failure` (every blog PR from 2026-11-02 to 2026-12-07); it is not a test failure.
-
-The weekly fleet review (`bin/fleet check` in the management repo) runs the objective checks
-above by hand.
+The weekly fleet review (`bin/fleet check` in the management repo) runs the checks in
+[health-check.md](health-check.md) by hand.
 
 ## Files
 
@@ -69,12 +61,13 @@ above by hand.
 | --- | --- |
 | [change.md](change.md) | How to make a change |
 | [deploy.md](deploy.md) | How to release it |
+| [health-check.md](health-check.md) | How to tell it's working |
+| [diagnose.md](diagnose.md) | How to find what's wrong |
 | [escalation.md](escalation.md) | Who to tell |
 
 Reference: [loops.md](loops.md) (what agents may do here).
 
-Tier 3 does not carry `health-check.md`, `diagnose.md`, `dependencies.md` or `incidents/`; the
-objectives table above is the whole health check, and rollback lives in `deploy.md`.
+Tier 3 does not carry `dependencies.md` or `incidents/`; rollback lives in `deploy.md`.
 
 ## Schedules
 
