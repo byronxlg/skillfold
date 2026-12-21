@@ -74,6 +74,15 @@ here - they belong in `CHANGELOG.md`.
 Every published post lands here. `ecosystem` lines name the story so the
 repeat check can match it.
 
+- [x] Claude Code lets an organization swap the plugin you installed for a
+  vetted copy. A repo can no longer install plugins for you. (story: Claude
+  Code 2.1.349 stopped loading uninstalled plugins a project declares in
+  `enabledPlugins` and stopped startup downloads for project-only
+  marketplaces; 2.1.352 added the `pluginRedirects` managed setting;
+  2.1.353 fixed redirects deleting a plugin's data with
+  `forceRemoveDeletedPlugins`; changelog undated, cited by version) -
+  2026-12-21,
+  site/blog/posts/2026-12-21-1-claude-code-plugin-redirects.md
 - [x] Claude Code now holds back marketplace edits and skips oversized skill
   files. Neither tells you what you are running. (story: Claude Code 2.1.340,
   December 8, 2026, made most edits to a third-party plugin's marketplace
