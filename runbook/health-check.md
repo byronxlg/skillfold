@@ -1,6 +1,6 @@
 ---
 project: skillfold
-reviewed: 2026-12-19
+reviewed: 2026-12-23
 ---
 
 # How to tell it's working
@@ -22,3 +22,15 @@ on GitHub Actions. Every check needs `gh` and nothing else.
 
 H1, H2 and H6 are the short answer: the published version installs, it is the one tagged, and
 the site answers. Healthy is silent. A red row goes to [diagnose.md](diagnose.md).
+
+## Actions
+
+What the package does for someone, and what goes red when a real use of it fails. Nothing is
+rehearsed on a timer (management D156): no scheduled `npx skillfold@latest install`. A
+person's install runs on their own machine and leaves nothing here to read, so the release is
+where it is tested.
+
+| Action | Red when a real use fails | Cannot prove |
+| --- | --- | --- |
+| `skillfold install` from the published package | Nothing timed. `ci.yml` runs `install --frozen` from source on every push; `publish.yml`'s verdict is read by the fleet watcher (H5); the clean-machine `init`, `install`, `check` of the published version is the post-deploy smoke test, run at each release ([deploy.md](deploy.md#post-deploy-smoke-test), H3 by hand) | A break that arrives between releases from outside (npm, a new Node, a moved source repo) until someone runs it or opens an issue |
+| The site and docs answer | `docs.yml` (H7), read by the fleet watcher | That the page says what the package does |
