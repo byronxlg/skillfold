@@ -74,6 +74,13 @@ here - they belong in `CHANGELOG.md`.
 Every published post lands here. `ecosystem` lines name the story so the
 repeat check can match it.
 
+- [x] Claude Code now decides which model version a skill's model alias
+  means. The skill file does not say. (story: Claude Code 2.1.354, December
+  21, 2026 per the official changelog, made `model: opus|sonnet|haiku` in
+  skills resolve to the session's version on Bedrock, Google Cloud's Agent
+  Platform and Foundry, and fixed `opus`/`sonnet` skills using the session's
+  model when `availableModels` allows only an older version) - 2026-12-28,
+  site/blog/posts/2026-12-28-1-claude-code-skill-model-aliases.md
 - [x] Claude Code lets an organization swap the plugin you installed for a
   vetted copy. A repo can no longer install plugins for you. (story: Claude
   Code 2.1.349 stopped loading uninstalled plugins a project declares in
